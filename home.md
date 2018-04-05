@@ -3,7 +3,7 @@
 I built this with Python 2.7. I don't know how many other versions might work. Some people have found that they need to install some missing modules:
 
 ```
-pip install enum23
+pip install enum34
 pip install netifaces
 ```
 
