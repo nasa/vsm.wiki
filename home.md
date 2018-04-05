@@ -1,5 +1,17 @@
-# Requirements
+# Module Dependencies
+
+I built this with Python 2.7. I don't know how many other versions might work. Some people have found that they need to install some missing modules:
+
+```
+pip install enum23
+pip install netifaces
+```
+
+# System Requirements
 The Video Stream Manager must have access to a Zeroconf service on it's machine. Common implementations are Avahi on Linux and Bonjour on Mac. This is how the VSM automatically discovers instances of EDGE. EDGE instances must also have a Zeroconf service running on their machines. This is how they advertise their existence to the VSM.
+
+# EDGE Requirements
+EDGE's `gui/web_commanding_server.tcl` needs a tweak to expose some information. The quick and easy way is to replace it with [this file](/uploads/8914f8b2ce8b4c5c341bfbd0cb6a5392/web_commanding_server.tcl). The slower but more correct way is to put that file in your USERDATA area and modify your config file to tell EDGE to load that one instead of the stock version. Take the easy path.
 
 # How to Run
 ```bash
