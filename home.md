@@ -3,7 +3,7 @@ The Video Stream Manager must have access to a Zeroconf service on it's machine.
 
 # How to Run
 ```bash
-python vsm.py [config_file]
+vsm.py [config_file]
 ```
 
 # Configuration File
