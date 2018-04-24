@@ -1,3 +1,5 @@
+For a description of what the Video Stream Manager is, see [What is it?](./What-is-it%3F)
+
 # System Requirements
 * Python 2.7
 
