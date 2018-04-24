@@ -3,13 +3,47 @@ The Video Stream Manager (VSM) is a standalone application for optimizing the us
 # The Problem
 EDGE allows an unlimited number of cameras to be defined, supporting views from every conceivable position and orientation. These cameras can be streamed to multiple clients, but only if the camera is being rendered by an instance of EDGE. The more cameras you want to render simultaneously, the more instances of EDGE you need. The more instances of EDGE you need, the more hardware resources you need. Hardware (and the time required to configure it) is expensive. No one can afford to render an infinite number of cameras. Therefore, given a limited pool of resources, we would like to allocate them such that we:
 
-* Maximize the number of independent simultaneous clients we can support.
-* Maximize the number of cameras available to clients.
+1. Maximize the number of independent simultaneous clients we can support.
+1. Maximize the number of cameras available to clients.
+1. Minimize the amount of information that has to be coded into the clients.
 
 To date, there have been two approaches, which each have their shortfalls.
 
 # Camera-Based Approach
-In a camera-based approach, each instance of EDGE is dedicated to a single camera that never changes.
+In a camera-based approach, each instance of EDGE is dedicated to a single camera that never changes. In the diagram below, green elements are supported by the configuration, and red elements are not. Solid lines represent permanent associations, and dashed lines represent connections that can change.
 
+![image](/uploads/d3379308864cf06dfb9d2081e692190d/image.png)
 
-This allows an unlimited number of clients to view each camera, but *only* the cameras that have been pre-selected to be rendered.
+This allows an unlimited number of clients to view each camera by streaming from the instance of EDGE rendering that camera. This maximizes criteria 1, as each client can switch between cameras without affecting other clients. However, criteria 2 is limited by the number of EDGE instances, as *only* the cameras that have been pre-selected to be rendered are available. As for criteria 3, each client has to know which instance of EDGE is rendering which camera. When the configuration changes, all clients have to be updated.
+
+# Client-Based Approach
+An alternative is to dedicate each instance of EDGE to a single client.
+
+![image](/uploads/763a81c6c797f91d6095bf4e03a38f2b/image.png)
+
+This approach maximizes criteria 2 because each EDGE instance is free to render any camera the client requests. However, the number of *independent* clients (criteria 1) is limited to the number of EDGE instances. While multiple clients could certainly connect to the same EDGE instance, they cannot switch cameras without affecting all other clients connected to that instance. Concerning criteria 3, clients must know how to issue commands to EDGE.
+
+# Resource-Based Approach
+The limitations of the above approaches are due to a set of associations being permanent (either EDGE to camera, or client to EDGE). A camera-based approach requires fewer instances of EDGE when you have more clients than cameras, whereas a client-based approach is preferable when you have more cameras than clients. However, you may not have enough resources to fully support either approach, and the number of cameras and clients may change across scenarios, or even dynamically within the same scenario. Therefore, the optimal approach tends to flip back and forth over time. Ultimately, we need a solution that is more flexible. One that isn't based on the number of cameras or clients, but on the number of EDGE instances.
+
+In a resource-based approach, all connections are dynamic, temporary, and managed through the VSM. Clients no longer need to know which EDGE instance is rendering which camera, nor do they need to send commands to EDGE. All they need to know is where to find the VSM and what camera they want to view. The VSM determines which EDGE instance to route the client to, commanding EDGE to change cameras if necessary.
+
+In the animation below, there are no initial connections. The first client asks the VSM where to find Camera 1. The VSM surveys all EDGE instances, determines that all available, and assigns EDGE 1 to render Camera 1. It then tells Client 1 to connect to EDGE 1.
+
+![1](/uploads/b54419d9e0e0c076ac5cb514a89eca21/1.gif)
+
+When a client requests a camera, the VSM first sees if any EDGE instance is already rendering that camera. If so, it routes the client to that instance.
+
+![2](/uploads/ceab8f913aed25a1b3172255b80da2b7/2.gif)
+
+If the camera is not already being rendered, the VSM selects an available EDGE instance to render it and points the client to that instance. As more clients connect, the VSM directs requests such that the minimum number of EDGE instances are utilized.
+
+![3](/uploads/fdc4eaa147a2d03f65baa2fc98c60544/3.gif)
+
+Eventually, you will run out of resources (EDGE instances), and requests for cameras not already being rendered will fail for both new clients and existing clients trying to switch cameras.
+
+![4](/uploads/f9f62a2275f54d6ac99f08ae162fe89a/4.gif)
+
+Like the camera-based approach, we can service an unlimited number of clients with the existing set of cameras being rendered. The advantage here is that set can dynamically change as clients disconnect from EDGE instances.
+
+![5](/uploads/fb14b54bd3308e73f43ff2d30eb471da/5.gif)
