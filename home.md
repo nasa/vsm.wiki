@@ -1,13 +1,7 @@
-# Module Dependencies
-
-I built this with Python 2.7. I don't know how many other versions might work. Some people have found that they need to install some missing modules:
-
-```
-pip install enum34
-pip install netifaces
-```
-
 # System Requirements
+* Python 2.7
+
+
 The Video Stream Manager must have access to a Zeroconf service on it's machine. Common implementations are Avahi on Linux and Bonjour on Mac. This is how the VSM automatically discovers instances of EDGE. EDGE instances must also have a Zeroconf service running on their machines. This is how they advertise their existence to the VSM.
 
 For instance, on Linux:
