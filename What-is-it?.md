@@ -47,3 +47,17 @@ Eventually, you will run out of resources (EDGE instances), and requests for cam
 Like the camera-based approach, we can service an unlimited number of clients with the existing set of cameras being rendered. The advantage here is that set can dynamically change as clients disconnect from EDGE instances.
 
 ![5](/uploads/fb14b54bd3308e73f43ff2d30eb471da/5.gif)
+
+# Why Should I Use It?
+The VSM saves you time and money by optimally utilizes your resources, thereby allowing you to purchase and configure fewer machines. It is never less efficient than a camera- or client-based approach, which suffer from scalability issues. With a camera-based approach, you must add another EDGE instance to support each additional camera. With a client-based approach, you must add another EDGE instance to support each additional client. With a resource-based approach, additional cameras and clients do not automatically necessitate adding more EDGE instances.
+
+The VSM also reduces the amount of information that must be coded into clients. With a camera-based approach, clients have to know which instance of EDGE is rendering which camera. With a display-based approach, clients have to know which instance of EDGE is "theirs" and how to command it to switch cameras. Changes to the infrastructure require updates in all clients, which is a time-consuming and error-prone process. With a resource-based approach, EDGE-related information is centralized in the VSM. Clients only have to know where to find the VSM and how to speak a standard protocol. Infrastructure changes are transparent to clients, as their interface to the VSM is unaffected.
+
+VSM detection of resources is automatic; there are no complicated configuration files to maintain, although finer-grained control is possible if desired. Further, it supports dynamically changing the infrastructure during a scenario. EDGE instances can be added or removed as resource demands shift, and the VSM will automatically detect these changes. New clients and cameras can be added and readily used without modifying or restarting the VSM.
+
+The VSM is robust to failure and external actors. The VSM itself is mostly stateless, querying information from each EDGE instance when servicing client requests. This has many advantages:
+
+* The order in which the VSM is started relative to EDGE instances is irrelevant.
+* Should the VSM crash, it can be restarted without restarting anything else.
+* Clients that don't know about the VSM can still participate.
+* Other actors can command EDGE instances to change cameras and the VSM will detect and adjust for it.
