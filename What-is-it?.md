@@ -28,7 +28,7 @@ The limitations of the above approaches are due to a set of associations being p
 
 In a resource-based approach, all connections are dynamic, temporary, and managed through the VSM. Clients no longer need to know which EDGE instance is rendering which camera, nor do they need to send commands to EDGE. All they need to know is where to find the VSM and what camera they want to view. The VSM determines which EDGE instance to route the client to, commanding EDGE to change cameras if necessary.
 
-In the animation below, there are no initial connections. The first client asks the VSM where to find Camera 1. The VSM surveys all EDGE instances, determines that all available, and assigns EDGE 1 to render Camera 1. It then tells Client 1 to connect to EDGE 1.
+In the animation below, there are no initial connections. The first client asks the VSM where to find Camera 1. The VSM surveys all EDGE instances, selects one that is available, and assigns EDGE 1 to render Camera 1. It then tells Client 1 to connect to EDGE 1.
 
 ![1](/uploads/b54419d9e0e0c076ac5cb514a89eca21/1.gif)
 
@@ -49,7 +49,7 @@ Like the camera-based approach, we can service an unlimited number of clients wi
 ![5](/uploads/fb14b54bd3308e73f43ff2d30eb471da/5.gif)
 
 # Why Should I Use It?
-The VSM saves you time and money by optimally utilizes your resources, thereby allowing you to purchase and configure fewer machines. It is never less efficient than a camera- or client-based approach, which suffer from scalability issues. With a camera-based approach, you must add another EDGE instance to support each additional camera. With a client-based approach, you must add another EDGE instance to support each additional client. With a resource-based approach, additional cameras and clients do not automatically necessitate adding more EDGE instances.
+The VSM saves you time and money by optimally utilizing your resources, thereby allowing you to purchase and configure fewer machines. It is never less efficient than a camera- or client-based approach, which suffer from scalability issues. With a camera-based approach, you must add another EDGE instance to support each additional camera. With a client-based approach, you must add another EDGE instance to support each additional client. With a resource-based approach, additional cameras and clients do not automatically necessitate adding more EDGE instances.
 
 The VSM also reduces the amount of information that must be coded into clients. With a camera-based approach, clients have to know which instance of EDGE is rendering which camera. With a display-based approach, clients have to know which instance of EDGE is "theirs" and how to command it to switch cameras. Changes to the infrastructure require updates in all clients, which is a time-consuming and error-prone process. With a resource-based approach, EDGE-related information is centralized in the VSM. Clients only have to know where to find the VSM and how to speak a standard protocol. Infrastructure changes are transparent to clients, as their interface to the VSM is unaffected.
 
@@ -61,3 +61,20 @@ The VSM is robust to failure and external actors. The VSM itself is mostly state
 * Should the VSM crash, it can be restarted without restarting anything else.
 * Clients that don't know about the VSM can still participate.
 * Other actors can command EDGE instances to change cameras and the VSM will detect and adjust for it.
+
+# How Does It Work?
+The VSM includes a web server and uses standard HTTP to communicate with clients, making it very easy to write a VSM client. If your use case is simple, you may not need to write your own client at all; the VSM works with normal web browsers. A client requests a camera by sending an HTTP `GET` to the VSM, which maintains a unique URL for each camera. These addresses can be coded directly into the client, or the client can request a list from the VSM. The VSM then surveys all EDGE instances to decide how to service the request according to the following algorithm: 
+
+```mermaid
+graph TD
+A(GET Camera) --> B{Camera<br>Exists?}
+B -->|yes| C{Already<br>Rendered?}
+B -->|no| D("Return 404<br>(not found)")
+C -->|yes| E[Select EDGE instance<br>with the most clients]
+C -->|no| F{Are any EDGE<br>instances available?}
+E --> G("Return 307 (redirect)<br>to EDGE instance")
+F -->|yes| I["Command one to render<br>the requested camera"]
+F -->|no| H("Return 503<br>(temporarily unavailable)")
+I --> G
+
+```
