@@ -114,3 +114,6 @@ You can use a browser to view the VSM's state and connect to video streams by po
 
 ## Writing Your Own Client
 Example clients can be found [here](https://esgl-gitlab.jsc.nasa.gov/VSM/vsm/tree/master/example_clients).
+
+## Log File
+The VSM logs events to `log.txt` in the VSM's root directory.
