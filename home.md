@@ -106,6 +106,7 @@ vsm.py [config_file]
 ## Configuration File
 Configuration files are optional, written in JSON, and support the following fields:
 * `port:` The port on which the VSM's HTTP server runs, over which clients can request video streams. Defaults to 12345.
+* `log_file:` An absolute or relative path to which to log events. Defaults to `log.txt` in the VSM's root directory.
 * `blacklist:` A list of machine names or ip-addresses whose EDGE instances will not be used to service client requests. Ignored if `whitelist` is present.
 * `whitelist:` A list of machine names or ip-addresses whose EDGE instances are exclusively used to service client requests. Specifying a whitelist effectively blacklists all other machines.
 
@@ -116,6 +117,3 @@ You can use a browser to view the VSM's state and connect to video streams by po
 
 ## Writing Your Own Client
 Example clients can be found [here](../blob/master/example_clients).
-
-## Log File
-The VSM logs events to `log.txt` in the VSM's root directory.
