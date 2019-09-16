@@ -13,7 +13,7 @@ To date, there have been two approaches, which each have their shortfalls.
 ## Camera-Based Approach
 In a camera-based approach, each instance of EDGE is dedicated to a single camera that never changes. In the diagram below, green elements are supported by the configuration, and red elements are not. Solid lines represent permanent associations, and dashed lines represent connections that can change.
 
-![image](/uploads/d3379308864cf06dfb9d2081e692190d/image.png)
+![image](../uploads/camera-based-approach.png)
 
 This allows an unlimited number of clients to view each camera by streaming from the instance of EDGE rendering that camera. This maximizes criteria 1, as each client can switch between cameras without affecting other clients. However, criteria 2 is limited by the number of EDGE instances, as *only* the cameras that have been pre-selected to be rendered are available. As for criteria 3, each client has to know which instance of EDGE is rendering which camera. When the configuration changes, all clients have to be updated.
 
