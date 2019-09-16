@@ -94,7 +94,9 @@ sudo /sbin/avahi-daemon -D
 ```
 
 ## EDGE Requirements
-EDGE's `gui/web_commanding_server.tcl` needs a tweak to expose some information. The quick and easy way is to replace it with [this file](/uploads/8914f8b2ce8b4c5c341bfbd0cb6a5392/web_commanding_server.tcl). The slower but more correct way is to put that file in your USERDATA area and modify your config file to tell EDGE to load that one instead of the stock version. Take the easy path.
+Versions of EDGE 2.4.1 or earlier need a tweak to their `gui/web_commanding_server.tcl` to expose some information. The quick and easy way is to replace it with [this file](https://esgl-gitlab.jsc.nasa.gov/VSM/vsm/blob/master/web_commanding_server.tcl). The slower but more correct way is to put that file in your USERDATA area and modify your config file to tell EDGE to load that one instead of the stock version. Take the easy path.
+
+EDGE is not open source, so the above file is hosted on NASA JSC's ESGL server. If you have EDGE but no ESGL account, I can email you the file instead.
 
 ## How to Run
 ```bash
