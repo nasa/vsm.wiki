@@ -13,14 +13,14 @@ To date, there have been two approaches, which each have their shortfalls.
 ## Camera-Based Approach
 In a camera-based approach, each instance of EDGE is dedicated to a single camera that never changes. In the diagram below, green elements are supported by the configuration, and red elements are not. Solid lines represent permanent associations, and dashed lines represent connections that can change.
 
-![image](uploads/camera-based-approach.png)
+[[uploads/camera-based-approach.png]]
 
 This allows an unlimited number of clients to view each camera by streaming from the instance of EDGE rendering that camera. This maximizes criteria 1, as each client can switch between cameras without affecting other clients. However, criteria 2 is limited by the number of EDGE instances, as *only* the cameras that have been pre-selected to be rendered are available. As for criteria 3, each client has to know which instance of EDGE is rendering which camera. When the configuration changes, all clients have to be updated.
 
 ## Client-Based Approach
 An alternative is to dedicate each instance of EDGE to a single client.
 
-![image](/uploads/763a81c6c797f91d6095bf4e03a38f2b/image.png)
+![image](uploads/client-based-approach.png)
 
 This approach maximizes criteria 2 because each EDGE instance is free to render any camera the client requests. However, the number of *independent* clients (criteria 1) is limited to the number of EDGE instances. While multiple clients could certainly connect to the same EDGE instance, they cannot switch cameras without affecting all other clients connected to that instance. Concerning criteria 3, clients must know how to issue commands to EDGE.
 
@@ -31,23 +31,23 @@ In a resource-based approach, all connections are dynamic, temporary, and manage
 
 In the animation below, there are no initial connections. The first client asks the VSM where to find Camera 1. The VSM surveys all EDGE instances, selects one that is available, and assigns EDGE 1 to render Camera 1. It then tells Client 1 to connect to EDGE 1.
 
-![1](/uploads/b54419d9e0e0c076ac5cb514a89eca21/1.gif)
+![1](uploads/b54419d9e0e0c076ac5cb514a89eca21/1.gif)
 
 When a client requests a camera, the VSM first sees if any EDGE instance is already rendering that camera. If so, it routes the client to that instance.
 
-![2](/uploads/ceab8f913aed25a1b3172255b80da2b7/2.gif)
+![2](uploads/ceab8f913aed25a1b3172255b80da2b7/2.gif)
 
 If the camera is not already being rendered, the VSM selects an available EDGE instance to render it and points the client to that instance. As more clients connect, the VSM directs requests such that the minimum number of EDGE instances are utilized.
 
-![3](/uploads/fdc4eaa147a2d03f65baa2fc98c60544/3.gif)
+![3](uploads/fdc4eaa147a2d03f65baa2fc98c60544/3.gif)
 
 Eventually, you will run out of resources (EDGE instances), and requests for cameras not already being rendered will fail for both new clients and existing clients trying to switch cameras.
 
-![4](/uploads/f9f62a2275f54d6ac99f08ae162fe89a/4.gif)
+![4](uploads/f9f62a2275f54d6ac99f08ae162fe89a/4.gif)
 
 Like the camera-based approach, we can service an unlimited number of clients with the existing set of cameras being rendered. The advantage here is that set can dynamically change as clients disconnect from EDGE instances.
 
-![5](/uploads/fb14b54bd3308e73f43ff2d30eb471da/5.gif)
+![5](uploads/fb14b54bd3308e73f43ff2d30eb471da/5.gif)
 
 # Why Should I Use It?
 The VSM saves you time and money by optimally utilizing your resources, thereby allowing you to purchase and configure fewer machines. It is never less efficient than a camera- or client-based approach, which suffer from scalability issues. With a camera-based approach, you must add another EDGE instance to support each additional camera. With a client-based approach, you must add another EDGE instance to support each additional client. With a resource-based approach, additional cameras and clients do not automatically necessitate adding more EDGE instances.
