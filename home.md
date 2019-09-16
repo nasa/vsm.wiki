@@ -66,7 +66,7 @@ The VSM is robust to failure and external actors. The VSM itself is mostly state
 # How Does It Work?
 The VSM includes a web server and uses standard HTTP to communicate with clients, making it very easy to write a VSM client. If your use case is simple, you may not need to write your own client at all; the VSM works with normal web browsers. A client requests a camera by sending an HTTP `GET` to the VSM, which maintains a unique URL for each camera. These addresses can be coded directly into the client, or the client can request a list from the VSM. The VSM then surveys all EDGE instances to decide how to service the request according to the following algorithm: 
 
-[[uploads/camera-based-approach.png]]
+[[uploads/algorithm.png]]
 
 # How Do I Use It?
 
