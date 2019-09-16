@@ -66,19 +66,7 @@ The VSM is robust to failure and external actors. The VSM itself is mostly state
 # How Does It Work?
 The VSM includes a web server and uses standard HTTP to communicate with clients, making it very easy to write a VSM client. If your use case is simple, you may not need to write your own client at all; the VSM works with normal web browsers. A client requests a camera by sending an HTTP `GET` to the VSM, which maintains a unique URL for each camera. These addresses can be coded directly into the client, or the client can request a list from the VSM. The VSM then surveys all EDGE instances to decide how to service the request according to the following algorithm: 
 
-```mermaid
-graph TD
-A(GET Camera) --> B{Camera<br>Exists?}
-B -->|yes| C{Already<br>Rendered?}
-B -->|no| D("Return 404<br>(not found)")
-C -->|yes| E[Select EDGE instance<br>with the most clients]
-C -->|no| F{Are any EDGE<br>instances available?}
-E --> G("Return 307 (redirect)<br>to EDGE instance")
-F -->|yes| I["Command one to render<br>the requested camera"]
-F -->|no| H("Return 503<br>(temporarily unavailable)")
-I --> G
-
-```
+[[uploads/camera-based-approach.png]]
 
 # How Do I Use It?
 
