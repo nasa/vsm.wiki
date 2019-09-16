@@ -115,7 +115,7 @@ Configuration files are optional, written in JSON, and support the following fie
 You can use a browser to view the VSM's state and connect to video streams by pointing it to the VSM's address. The default, for example, is `127.0.0.1:12345`.
 
 ## Writing Your Own Client
-Example clients can be found [here](https://esgl-gitlab.jsc.nasa.gov/VSM/vsm/tree/master/example_clients).
+Example clients can be found [here](../blob/master/example_clients).
 
 ## Log File
 The VSM logs events to `log.txt` in the VSM's root directory.
