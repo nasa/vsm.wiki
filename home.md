@@ -81,8 +81,11 @@ For instance, on Linux:
 sudo /sbin/avahi-daemon -D
 ```
 
+Note that Avahi's [`disallow-other-stacks`](https://linux.die.net/man/5/avahi-daemon.conf) option must be set to `no` (the default), or the VSM will be unable to bind to the mDNS port and will report something along the lines of "address already in use".
 ## EDGE Requirements
 Versions of EDGE 2.4.1 or earlier need a tweak to their `gui/web_commanding_server.tcl` to expose some information. The quick and easy way is to replace it with [this file](https://esgl-gitlab.jsc.nasa.gov/VSM/vsm/blob/master/web_commanding_server.tcl). The slower but more correct way is to put that file in your USERDATA area and modify your config file to tell EDGE to load that one instead of the stock version. Take the easy path.
+
+Versions of EDGE that do not expose the necessary information will be listed as "unsupported" on the VSM's status page.
 
 EDGE is not open source, so the above file is hosted on NASA JSC's ESGL server. If you have EDGE but no ESGL account, I can email you the file instead.
 
@@ -93,12 +96,12 @@ vsm.py [config_file]
 
 ## Configuration File
 Configuration files are optional, written in JSON, and support the following fields:
-* `port:` The port on which the VSM's HTTP server runs, over which clients can request video streams. Defaults to 12345.
-* `log_file:` An absolute or relative path to which to log events. Defaults to `log.txt` in the VSM's root directory.
+* `port:` The port on which the VSM's HTTP server runs, over which clients can request video streams. Defaults to `12345`.
 * `blacklist:` A list of machine names or ip-addresses whose EDGE instances will not be used to service client requests. Ignored if `whitelist` is present.
-* `whitelist:` A list of machine names or ip-addresses whose EDGE instances are exclusively used to service client requests. Specifying a whitelist effectively blacklists all other machines. Defaults to `localhost` if no blacklist is provided.
+* `whitelist:` A list of machine names or ip-addresses whose EDGE instances are exclusively used to service client requests. Specifying a whitelist effectively blacklists all other machines. Defaults to `localhost` if no `blacklist` is specified.
+* `log_file:` The location to which events are logged. Defaults to `log.txt` in the VSM's root directory.
 
-`whitelist` and `blacklist` may be single strings (enclosed in `""`) or comma-separated lists (enclosed in `[]`) of strings. See [example_config.json](../blob/master/example_config.json) for an example.
+`whitelist` and `blacklist` may be single strings (enclosed in `""`) or comma-separated lists (enclosed in `[]`) of strings. See [example_config.json](../blob/master/example_config.json) for an example. The default behavior in the absence of both `blacklist` and `whitelist` is to use EDGE instances only on `localhost`. This is so that an unconfigured VSM won't affect EDGE instances on other users' machines in a lab environment. If you're on an isolated network where you control all the machines (or just want to mess with your coworkers), you can use all discovered EDGE instances by specifying an empty `blacklist`.
 
 ## Accessing Via a Browser
 You can use a browser to view the VSM's state and connect to video streams by pointing it to the VSM's address. The default, for example, is `127.0.0.1:12345`.
